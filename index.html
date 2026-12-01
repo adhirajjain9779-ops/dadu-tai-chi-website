@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d32">
+<title>Dadu's Tai Chi | Gentle movement</title>
+<style>
+:root{--forest:#173d32;--forest2:#245747;--sage:#dce9dc;--mint:#eff5ed;--cream:#f7f5ee;--paper:#fffefa;--ink:#20362e;--muted:#718078;--gold:#caa765;--line:#e3e9e0;--shadow:0 18px 55px rgba(24,55,42,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--forest);color:#f5f4e9;padding:28px 18px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:0 10px}.brandmark{width:42px;height:42px;border-radius:14px;background:#dce9dc;color:var(--forest);display:grid;place-items:center;font-size:23px}.brand strong{display:block;font-size:1.02rem;letter-spacing:-.02em}.brand small{color:#b9d0c0;font-size:.78rem}
+.nav-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#91b29e;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d8e6dc;text-align:left;padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;font-weight:600}.nav button .ico{width:23px;text-align:center;font-size:1.1rem}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}
+.side-note{margin-top:auto;background:#ffffff10;border:1px solid #ffffff1b;border-radius:16px;padding:16px;font-size:.86rem;color:#dbe8df}.side-note b{display:block;color:white;margin-bottom:6px}
+main{min-width:0;padding:30px clamp(18px,4vw,54px) 60px;max-width:1450px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:750}.date{color:var(--muted);font-size:.88rem}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.055em;line-height:1.08;margin:8px 0 12px;font-weight:780}h2{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 12px}h3{font-size:1.02rem;margin:0 0 7px}.lead{color:var(--muted);max-width:660px;margin:0 0 22px}
+.hero{background:linear-gradient(120deg,#1d4939,#376a4f);color:white;border-radius:26px;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;min-height:250px;display:flex;align-items:center}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-80px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}.hero-content{max-width:600px;position:relative;z-index:1}.hero .eyebrow{color:#c9dfce}.hero h1{max-width:560px}.hero p{color:#e1eee3;max-width:480px;margin:0 0 20px}.button{border:0;border-radius:12px;padding:12px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.primary{background:var(--gold);color:#213b2e}.primary:hover{filter:brightness(1.04);transform:translateY(-1px)}.green{background:var(--forest2);color:white}.light{background:var(--mint);color:var(--forest)}.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 28px}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}.stat .number{font-size:1.75rem;font-weight:800;letter-spacing:-.04em}.stat small{color:var(--muted);display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;cursor:pointer;transition:.15s}.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.tile-icon{width:43px;height:43px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}.tile p{color:var(--muted);font-size:.9rem;margin:0}.tag{display:inline-flex;border-radius:30px;background:var(--mint);color:var(--forest2);font-size:.78rem;font-weight:750;padding:5px 10px}
+.notice{background:#fff6df;border:1px solid #f0dfb8;color:#66532c;border-radius:14px;padding:15px 17px;margin:18px 0}.notice strong{color:#4b3a1b}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:.87rem;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d6dfd5;background:white;border-radius:11px;padding:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#6c9a7d;box-shadow:0 0 0 3px #dce9dc}.field small{display:block;color:var(--muted);margin-top:5px}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.routine-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:18px}.step-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden}.step-art{background:linear-gradient(135deg,#e7eee3,#d1e3d2);min-height:180px;display:grid;place-items:center;font-size:4rem;position:relative}.step-art:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #658a6c45;border-radius:50%}.step-body{padding:clamp(20px,3vw,32px)}.step-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.88rem;margin-bottom:14px}.progress{height:6px;background:#e7ece4;border-radius:20px;overflow:hidden;margin-bottom:22px}.progress span{display:block;height:100%;background:var(--forest2);width:16.66%;transition:width .2s}.step-body h2{font-size:1.7rem}.step-body p{color:var(--muted)}.duration{font-weight:800;color:var(--forest2);margin:16px 0}.step-controls{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.step-controls button:disabled{opacity:.35;cursor:not-allowed}.side-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;height:max-content}.side-card ul{padding-left:19px;color:var(--muted);font-size:.92rem}.side-card li{margin:9px 0}.week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.day{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:19px}.day-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.day p{margin:0;color:var(--muted);font-size:.91rem}.checklist{display:grid;gap:12px}.checkline{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:white}.checkline input{accent-color:var(--forest2);margin-top:5px;width:18px;height:18px}.checkline span{font-weight:600}.checkline small{display:block;color:var(--muted);font-weight:400}.tracker-score{display:flex;align-items:center;gap:18px;background:var(--mint);border-radius:18px;padding:20px;margin-bottom:18px}.score{font-size:2.4rem;font-weight:850;color:var(--forest);letter-spacing:-.05em}.tracker-score p{margin:0;color:var(--muted)}
+.bottom-mobile{display:none}
+footer{color:var(--muted);font-size:.82rem;margin-top:35px;text-align:center}
+@media(max-width:950px){.shell{grid-template-columns:205px 1fr}.sidebar{padding:22px 12px}.tiles{grid-template-columns:1fr 1fr}.routine-layout{grid-template-columns:1fr}.side-card{order:-1}}
+@media(max-width:680px){.shell{display:block}.sidebar{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;height:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:block;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #142d2318}.brand,.side-note,.nav-label{display:none}.nav{grid-template-columns:repeat(5,1fr;gap:2px)}.nav button{padding:8px 3px;display:flex;flex-direction:column;gap:3px;text-align:center;font-size:.66rem;border-radius:10px}.nav button .ico{font-size:1.15rem;width:auto}.shell main{padding:20px 15px 110px}.topbar{margin-bottom:18px}.date{font-size:.76rem}.hero{border-radius:20px;min-height:280px}.stats{gap:8px}.stat{padding:14px 11px;border-radius:14px}.stat .number{font-size:1.45rem}.stat small{font-size:.75rem}.tiles{grid-template-columns:1fr}.tile{display:flex;gap:14px;align-items:center}.tile-icon{flex-shrink:0;margin:0}.tile p{font-size:.84rem}.profile-grid{grid-template-columns:1fr}.week-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.bottom-mobile{display:block}.step-art{min-height:145px}.step-art:after{width:120px;height:120px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><div class="brandmark">🍃</div><div><strong>Dadu's Tai Chi</strong><small>Gentle movement club</small></div></div>
+<div><div class="nav-label">Your garden</div><nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+<button data-page="profile"><span class="ico">☻</span>My profile</button>
+<button data-page="session"><span class="ico">◉</span>Practice</button>
+<button data-page="week"><span class="ico">▦</span>Weekly plan</button>
+<button data-page="progress"><span class="ico">✓</span>Progress</button>
+</nav></div>
+<div class="side-note"><b>🌿 A gentle reminder</b>Small, comfortable movements are valuable. There is no need to rush or push through discomfort.</div>
+</aside>
+<main>
+<div class="topbar"><div><div class="eyebrow">A calmer, stronger day</div></div><div class="date" id="today">Your personal Tai Chi space</div></div>
+
+<section class="page active" id="home">
+<div class="hero"><div class="hero-content"><div class="eyebrow">Welcome to your garden</div><h1>Move gently.<br>Feel good.</h1><p id="hello">A peaceful Tai Chi routine made for Dadu—one easy step at a time.</p><button class="button primary" onclick="showPage('session')">Begin today's practice <span>→</span></button></div></div>
+<div class="stats"><div class="stat"><div class="number">10 <small style="display:inline">min</small></div><small>Gentle session</small></div><div class="stat"><div class="number">3</div><small>Practice days / week</small></div><div class="stat"><div class="number">Easy</div><small>Comfort-first pace</small></div></div>
+<div class="section-head"><div><h2>Your garden menu</h2><p>Choose where you'd like to go.</p></div></div>
+<div class="tiles">
+<div class="tile" onclick="showPage('session')"><div class="tile-icon">🧘</div><div><h3>Guided practice</h3><p>Follow six gentle steps, one at a time.</p></div></div>
+<div class="tile" onclick="showPage('week')"><div class="tile-icon">📅</div><div><h3>Weekly rhythm</h3><p>A simple, low-effort routine for the week.</p></div></div>
+<div class="tile" onclick="showPage('profile')"><div class="tile-icon">🌱</div><div><h3>Personal details</h3><p>Add details and choose your support.</p></div></div>
+</div>
+<div class="notice"><strong>Safety comes first.</strong> Please check with a doctor or physiotherapist before starting, especially with health conditions, recent surgery, osteoporosis, or balance/fall concerns. Use a sturdy chair or counter nearby.</div>
+</section>
+
+<section class="page" id="profile">
+<div class="eyebrow">Your details</div><h1>Let's make it yours.</h1><p class="lead">These details help make the welcome message personal. Age and weight do not determine exercise intensity—comfort and medical guidance do.</p>
+<div class="card">
+<div class="profile-grid">
+<div class="field"><label for="name">What should we call you?</label><input id="name" placeholder="Dadu"></div>
+<div class="field"><label for="age">Age (optional)</label><input id="age" type="number" min="50" max="120" placeholder="e.g. 72"></div>
+<div class="field"><label for="weight">Weight (optional)</label><input id="weight" type="number" min="25" max="300" placeholder="kg"><small>Optional; not used to set exercise difficulty.</small></div>
+<div class="field"><label for="height">Height (optional)</label><input id="height" type="number" min="100" max="230" placeholder="cm"></div>
+<div class="field"><label for="experience">Tai Chi experience</label><select id="experience"><option>Beginner</option><option>Some experience</option><option>Regular practice</option></select></div>
+<div class="field"><label for="support">Preferred support</label><select id="support"><option>Chair or counter nearby</option><option>Mostly seated</option><option>Standing with support</option></select></div>
+<div class="field" style="grid-column:1/-1"><label for="goal">Main goal</label><select id="goal"><option>Feel steadier and more confident</option><option>Move joints gently</option><option>Relax and breathe calmly</option><option>Build a gentle daily routine</option></select></div>
+</div><div class="form-actions"><button class="button green" onclick="saveProfile()">Save my details</button><button class="button light" onclick="clearProfile()">Clear details</button></div>
+<p id="profileMsg" style="color:var(--forest2);font-weight:650"></p>
+</div>
+<div class="notice">Your details are stored only in this browser on this device using local storage. They are not sent to a server. Avoid entering information you don't want saved on this device.</div>
+</section>
+
+<section class="page" id="session">
+<div class="eyebrow">Today's practice · around 10 minutes</div><h1>One calm step at a time.</h1><p class="lead">Move slowly, breathe naturally, and keep every movement within a comfortable range. You can stop or rest whenever you need.</p>
+<div class="routine-layout">
+<div class="step-card">
+<div class="step-art" id="stepEmoji">🌤️</div>
+<div class="step-body">
+<div class="step-progress"><span id="stepCounter">Step 1 of 6</span><span id="stepMinutes">2 minutes</span></div>
+<div class="progress"><span id="stepBar"></span></div>
+<h2 id="stepTitle">Warm up</h2><p id="stepDescription">Sit tall or stand beside a sturdy chair. Relax your shoulders, gently open and close your hands, roll your shoulders comfortably, and move your ankles.</p>
+<div class="duration" id="stepTip">Keep it relaxed—no stretching into pain.</div>
+<div class="step-controls"><button class="button light" id="prev" onclick="moveStep(-1)" disabled>← Back</button><button class="button green" id="next" onclick="moveStep(1)">Next step →</button></div>
+</div></div>
+<div class="side-card"><span class="tag">Before you begin</span><h3 style="margin-top:14px">Settle in safely</h3><ul><li>Use a sturdy chair or counter for support.</li><li>Keep the floor clear and non-slip.</li><li>Keep water nearby.</li><li>You should be able to talk comfortably.</li></ul><button class="button outline" style="width:100%" onclick="showPage('week')">View weekly plan</button></div>
+</div>
+</section>
+
+<section class="page" id="week">
+<div class="eyebrow">A gentle weekly rhythm</div><h1>Consistency over intensity.</h1><p class="lead">Try 10 minutes on three days each week. If it feels comfortable for a week or two, add just 2–5 minutes or one extra day—not both at once.</p>
+<div class="week-grid">
+<div class="day"><div class="day-top"><h3>Monday</h3><span class="tag">10 min</span></div><p><strong>Calm &amp; balance</strong><br>Warm up, small supported weight shifts, gentle hand movements, cool down.</p></div>
+<div class="day"><div class="day-top"><h3>Tuesday</h3><span class="tag">Rest</span></div><p><strong>Recover</strong><br>Rest or take a short comfortable walk if safe and enjoyable.</p></div>
+<div class="day"><div class="day-top"><h3>Wednesday</h3><span class="tag">10 min</span></div><p><strong>Flow &amp; mobility</strong><br>Warm up, slow cloud hands, seated heel and toe taps, relax.</p></div>
+<div class="day"><div class="day-top"><h3>Thursday</h3><span class="tag">Rest</span></div><p><strong>Easy day</strong><br>Let the body recover. Gentle everyday movement is enough.</p></div>
+<div class="day"><div class="day-top"><h3>Friday</h3><span class="tag">10 min</span></div><p><strong>Repeat &amp; enjoy</strong><br>Repeat favourite comfortable movements with support nearby.</p></div>
+<div class="day"><div class="day-top"><h3>Weekend</h3><span class="tag">Choice</span></div><p><strong>Rest or gentle stroll</strong><br>Choose what feels pleasant. Rest is part of the plan.</p></div>
+</div>
+<div class="notice"><strong>Important:</strong> Tai Chi can support balance and mobility, but this routine is not a personalized medical prescription or a guarantee of improved health. A clinician can adapt it to Dadu's needs.</div>
+</section>
+
+<section class="page" id="progress">
+<div class="eyebrow">Little wins</div><h1>Every session counts.</h1><p class="lead">Tick off movement days when you complete any comfortable amount. The goal is a kind, steady habit—not a perfect streak.</p>
+<div class="tracker-score"><div class="score" id="score">0/3</div><p><strong>Practice days this week</strong><br><span id="scoreText">Your first gentle session is a great start.</span></p></div>
+<div class="card"><div class="checklist">
+<label class="checkline"><input type="checkbox" class="track"><span>Monday<small>I moved gently or chose a needed rest.</small></span></label>
+<label class="checkline"><input type="checkbox" class="track"><span>Wednesday<small>I moved gently or chose a needed rest.</small></span></label>
+<label class="checkline"><input type="checkbox" class="track"><span>Friday<small>I moved gently or chose a needed rest.</small></span></label>
+<label class="checkline"><input type="checkbox" class="track"><span>I listened to my body<small>I rested if I felt tired, unwell, or uncomfortable.</small></span></label>
+</div><div class="form-actions"><button class="button light" onclick="resetTracker()">Reset weekly ticks</button></div></div>
+<div class="notice"><strong>Stop and get help if needed:</strong> Stop exercising if you feel dizzy, unsteady, unwell, or have pain. Seek urgent medical help for chest pain, fainting, or severe/unusual breathing difficulty.</div>
+</section>
+<footer>Made with love for Dadu · Free to use · Gentle movement, at your own pace</footer>
+</main>
+</div>
+<script>
+const pages=['home','profile','session','week','progress'];
+function showPage(id){pages.forEach(p=>{document.getElementById(p).classList.toggle('active',p===id)});document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const steps=[
+{emoji:'🌤️',title:'Warm up',minutes:'2 minutes',desc:'Sit tall or stand beside a sturdy chair. Relax your shoulders, gently open and close your hands, roll your shoulders comfortably, and move your ankles.',tip:'Keep it relaxed—no stretching into pain.'},
+{emoji:'🍃',title:'Wuji: quiet posture',minutes:'2 minutes',desc:'If standing, keep feet comfortably apart and knees soft, with arms relaxed. If seated, sit upright with feet supported. Let your breathing stay natural.',tip:'No need to hold your breath or stand perfectly still.'},
+{emoji:'↔️',title:'Gentle weight shifts',minutes:'2 minutes',desc:'Hold a sturdy chair or counter. Slowly shift a little weight from side to side without lifting your feet. Seated: gently shift your torso a small amount.',tip:'Keep both hands supported if balance is uncertain.'},
+{emoji:'🌊',title:'Cloud hands',minutes:'2 minutes',desc:'Move your hands slowly across the body at a comfortable height. Turn your body only gently, and keep your shoulders relaxed. This can be done seated.',tip:'Small, smooth movements are absolutely fine.'},
+{emoji:'🪑',title:'Heel & toe taps',minutes:'1 minute',desc:'Sit or hold support. Alternate gentle heel taps and toe taps. Keep the movement easy and controlled.',tip:'Do not balance unsupported or lift your feet high.'},
+{emoji:'🌿',title:'Cool down',minutes:'1 minute',desc:'Sit comfortably and let your arms rest. Take a few relaxed, normal breaths and notice how you feel.',tip:'Finish feeling comfortable—not exhausted.'}
+];let step=0;
+function renderStep(){const s=steps[step];document.getElementById('stepEmoji').textContent=s.emoji;document.getElementById('stepCounter').textContent=`Step ${step+1} of ${steps.length}`;document.getElementById('stepMinutes').textContent=s.minutes;document.getElementById('stepBar').style.width=((step+1)/steps.length*100)+'%';document.getElementById('stepTitle').textContent=s.title;document.getElementById('stepDescription').textContent=s.desc;document.getElementById('stepTip').textContent=s.tip;document.getElementById('prev').disabled=step===0;document.getElementById('next').textContent=step===steps.length-1?'Finish practice ✓':'Next step →';}
+function moveStep(n){if(step===steps.length-1&&n===1){step=0;renderStep();showPage('progress');return;}step=Math.max(0,Math.min(steps.length-1,step+n));renderStep();}
+renderStep();
+function saveProfile(){const data={name:document.getElementById('name').value.trim(),age:document.getElementById('age').value,weight:document.getElementById('weight').value,height:document.getElementById('height').value,experience:document.getElementById('experience').value,support:document.getElementById('support').value,goal:document.getElementById('goal').value};try{localStorage.setItem('daduTaiChiProfile',JSON.stringify(data));}catch(e){}applyProfile(data);document.getElementById('profileMsg').textContent='Your details have been saved on this device.';}
+function applyProfile(d){const name=d.name||'Dadu';document.getElementById('hello').textContent=`A peaceful Tai Chi routine made for ${name}—one easy step at a time.`;document.getElementById('name').value=d.name||'';['age','weight','height','experience','support','goal'].forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});document.title=`${name}'s Tai Chi | Gentle movement`;}
+function clearProfile(){try{localStorage.removeItem('daduTaiChiProfile')}catch(e){}['name','age','weight','height'].forEach(k=>document.getElementById(k).value='');document.getElementById('profileMsg').textContent='Details cleared from this browser.';applyProfile({});}
+try{const saved=JSON.parse(localStorage.getItem('daduTaiChiProfile')||'null');if(saved)applyProfile(saved)}catch(e){}
+const today=new Date();document.getElementById('today').textContent=today.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const track=[...document.querySelectorAll('.track')];function updateScore(){const n=track.slice(0,3).filter(x=>x.checked).length;document.getElementById('score').textContent=`${n}/3`;document.getElementById('scoreText').textContent=n===3?'Wonderful consistency—remember to rest, too.':n===0?'Your first gentle session is a great start.':`${n} practice day${n>1?'s':''} checked. Nice steady progress.`;try{localStorage.setItem('daduTaiChiTracker',JSON.stringify(track.map(x=>x.checked)))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem('daduTaiChiTracker')||'null');if(saved)track.forEach((x,i)=>x.checked=!!saved[i])}catch(e){}
+track.forEach(x=>x.addEventListener('change',updateScore));updateScore();function resetTracker(){track.forEach(x=>x.checked=false);updateScore();}
+</script>
+</body>
+</html>
